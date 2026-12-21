@@ -1,0 +1,20 @@
+**/.vs/
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+firmware/MDK-ARM/Adc/
+*.uvguix.*
+*.uvoptx
+*.axf
+*.hex
+*.o
+*.d
+*.map
+*.pdb
+*.bin
+*.BIN
+**/History/
+**/Project Logs*/
+**/Project Outputs*/
+**/__Previews/

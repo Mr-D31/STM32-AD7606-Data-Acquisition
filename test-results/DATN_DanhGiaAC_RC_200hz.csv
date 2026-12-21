@@ -1,0 +1,25 @@
+THONG_SO;GIA_TRI
+Nguon_BIN;"test_v1.bin"
+Fs_Hz;30000
+Bat_dau_s;2
+Khoang_s;6
+f_dat_Hz;200
+f_do_kenh_chuan_Hz;200.00528715982958
+Kenh_chuan;CH2
+Tong_mau_moi_kenh;180000
+Khung_CRC16_hop_le;704
+BIN_canh_bao;""
+Nguong_f_pct;1
+Nguong_A1_pct;5
+Nguong_pha_deg;3
+TN5_Bu_thu_nghiem;TAT
+TN5_Goc_he_so;TN1.2_tai_1kHz_duong_do_tong_hop_KHONG_phai_ADC_skew
+
+KET_QUA_TUNG_KENH
+CH;DC_V;RMS_AC_V;Vpp_V;f_do_Hz;A1_dinh_V;A1_RMS_chia_RMS_AC;Delta_pha_deg;Ket_luan
+CH2;1.6377162763807509;1.6314045889334949;3.5162353515625;200.00528715982958;2.0822971892639326;0.90253912056038588;0;"Có sóng AC"
+CH5;1.6385572814941407;1.5452551680789826;3.26568603515625;200.00545839591567;2.0481220002134433;0.93721799801433;-8.6457767913612;"Có sóng AC"
+
+SO_SANH_PHA_BIEN_DO
+CH_chuan;CH_so_sanh;Lech_A1_pct;Delta_pha_deg;Tre_us;Ket_luan
+CH2;CH5;-1.6412253364549683;-8.6457767913612;120.07705888033917;"Vượt ngưỡng"

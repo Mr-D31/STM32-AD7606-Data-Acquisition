@@ -7,6 +7,8 @@ A graduation engineering project for acquiring, transferring, recording, and ana
 **Major:** Control and Automation Engineering  
 **Project:** Graduation thesis, 2026 — defense score: 8.8/10
 
+![Completed acquisition board](images/pcb.png)
+
 ## Project overview
 
 The objective is to build a compact data acquisition system that can acquire multiple analog signals simultaneously, preserve their relative timing, stream the samples to a computer, and support both real-time monitoring and offline analysis.
@@ -89,19 +91,20 @@ The project evaluated:
 - Relative phase and equivalent time-delay measurements between channels.
 - Software compensation of inter-channel phase differences while preserving the original ADC data.
 
-### Representative development test
+### Representative eight-channel sine-wave measurement
 
-A two-minute recording test at the target rate produced the following reported counters:
+The supplied before/after CSV exports contain a 2-second analysis window at a configured sampling rate of 30 kS/s per channel, with a measured reference frequency of approximately 1,242 Hz (CH1 used as the analysis reference).
 
-| Metric | Recorded value |
-| --- | ---: |
-| Acquired sample groups (reported IRQ counter) | 3,599,377 |
-| Stored sample groups | 3,599,360 |
-| Reported dropped groups | 17 |
-| CRC errors | 0 |
-| Missing frame sequence count | 0 |
+| Metric (maximum absolute difference over seven channel pairs relative to CH1) | Before compensation | After compensation |
+| --- | ---: | ---: |
+| Phase difference | 0.057935° | 0.006518° |
+| Equivalent delay magnitude | 129.575 ns | 14.579 ns |
 
-These values describe one recorded development test, not a guaranteed performance specification. The underlying test log and measurement setup will be added after review.
+The corrected values are derived from software compensation using fixed measured coefficients. They characterize the combined measurement path in this particular recording, not independently measured ADC aperture skew or guaranteed accuracy.
+
+[Before compensation CSV](test-results/DATN_DanhGiaAC_sine_8_kenh_truoc_bu_pha.csv) · [After compensation CSV](test-results/DATN_DanhGiaAC_sine_8_kenh_sau_bu_pha.csv)
+
+![AC assessment interface](images/system-4.jpg)
 
 ## Engineering challenges and lessons learned
 
@@ -110,21 +113,24 @@ These values describe one recorded development test, not a guaranteed performanc
 3. Investigating noise and stability issues when multiple input channels are connected.
 4. Evaluating relative phase differences and applying offline compensation without changing raw samples.
 
-## Repository status
+## Repository organization
 
-This portfolio repository is being assembled from the completed graduation project. Source code, hardware design files, screenshots, and validation materials will be added after checking their final versions and sharing permissions.
+The submitted graduation-project archive has been organized into source projects, native electronic design files, screenshots, and exported measurement CSVs. Generated build outputs, duplicate design backups, IDE caches, and raw binary recordings are intentionally excluded.
 
-Planned organization:
+Open the [build and setup guide](documentation/BUILD.md) for toolchain details. See the [test results](test-results/README.md) for the measurement exports and their interpretation.
 
 ```text
-firmware/        STM32CubeIDE project and firmware source
-software/        C# Windows Forms application
-hardware/        Schematic and PCB documentation
-documentation/   System architecture and operating guide
-test-results/    Selected validation results and sample data
+firmware/        STM32CubeMX configuration and Keil MDK-ARM project
+software/        C# Windows Forms solution (.NET Framework 4.7.2)
+hardware/        Native Altium Designer project, schematic and PCB files
+documentation/   Build and setup guide
+test-results/    Exported experimental CSV results
 images/          Hardware and application screenshots
 README.md
 ```
+
+The repository remains private during final review of the source files, third-party dependencies, and sharing permissions.
+
 
 ## Current limitations
 
