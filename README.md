@@ -129,7 +129,7 @@ images/          Hardware and application screenshots
 README.md
 ```
 
-The repository remains private during final review of the source files, third-party dependencies, and sharing permissions.
+This repository is intended as a technical portfolio and source snapshot. See [third-party notices](THIRD_PARTY_NOTICES.md) for provenance and applicable notices; the original dependency headers and license files are retained.
 
 
 ## Current limitations
